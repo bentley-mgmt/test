@@ -10,5 +10,5 @@ locals {
 
 inputs = {
   queue_name = basename(local.queues[local.queue_key])
-  backlog    = include.shared.locals.defaults.backlog
+  backlog    = include.shared.locals.backlog
 }
