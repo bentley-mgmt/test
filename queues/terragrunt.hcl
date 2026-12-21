@@ -1,5 +1,5 @@
 inputs = {
-  alpha = 30
+  alpha = 45
 
   beta = 60
 }
