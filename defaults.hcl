@@ -1,3 +1,3 @@
 locals {
-  defaults = jsondecode(file("${get_terragrunt_dir()}/../defaults.json"))
+  backlog = 100
 }
