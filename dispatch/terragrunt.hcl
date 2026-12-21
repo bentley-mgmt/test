@@ -1,18 +1,14 @@
 include "shared" {
-  path   = "${get_terragrunt_dir()}/../defaults.hcl"
+  path   = "../defaults.hcl"
   expose = true
 }
 
-dependency "network" {
-  config_path = "../network"
-}
-
 locals {
-  override = jsondecode(file("${get_terragrunt_dir()}/override.json"))
+  queue_key = { billing = "alpha", dispatch = "beta" }[basename(get_terragrunt_dir())]
+  queues    = jsondecode(file("${get_terragrunt_dir()}/../queues/terraform.tfstate")).outputs.queue_urls.value
 }
 
 inputs = {
-  backlog            = include.shared.locals.defaults.backlog
-  latency            = local.override.latency
-  private_subnet_ids = [for subnet in dependency.network.outputs.network.private_subnets : subnet.id]
+  queue_name = basename(local.queues[local.queue_key])
+  backlog    = include.shared.locals.defaults.backlog
 }
